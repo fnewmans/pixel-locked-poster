@@ -1,8 +1,29 @@
 # Pixel-Locked Poster · 固定版式海报
 
-复用海报母版，只替换指定区域。命令行工具在本地合成 PNG，检查固定区域的每个像素，也能对照原始照片检查成品里指定的区域。仓库内附可供 Codex 使用的 Skill。
+想用一张母版批量生成海报、挨个换照片和姓名，或在海报上只改倒计时、年份、二维码中的一项？Pixel-Locked Poster 用黑白蒙版锁定固定区域，在本地合成 PNG。它能逐像素检查蒙版外的画面，也能把人脸等指定区域与等比缩放后的原片比较。可以直接跑 Python 命令行，也可以载入仓库附带的 Codex Skill。
+
+**English** · A local Python tool and Codex Skill for fixed-template posters, including batch poster workflows for events, certificates, and product cards. Replace photos, names, countdowns, dates, or QR codes in designated regions and verify that untouched PNG pixels match the template. Use an original portrait or group photo as a reference when identity and visual consistency matter.
 
 ![虚构示例中的固定版式海报](examples/preview.png)
+
+## 可以用在哪些场景
+
+| 任务 | 每张替换的内容 | 从母版复用的内容 |
+| --- | --- | --- |
+| 跨年活动一人一张海报、嘉宾介绍卡 | 原始肖像、姓名、身份或寄语 | 活动标题、主视觉、赞助标志 |
+| 倒计时海报、历年活动回顾 | 倒计时、年份、历史合照 | 标题、边框、底部文案和报名二维码 |
+| 证书、获奖海报、参会纪念卡 | 姓名、组别、编号、日期 | 标志、版式、落款 |
+| 电商商品图、门店促销海报 | 商品图、价格、门店名或二维码 | 品牌色、活动主题和固定版块 |
+| 城市分场、校园活动、多语言物料 | 城市、场次、日期或局部文案 | 同一系列的版式和图形 |
+| 检查编辑过的海报 | 用蒙版标出原本打算修改的部分，运行 `verify` | 核对其他区域有没有多改一个像素 |
+
+### Excel 或 CSV 名单怎么批量做？
+
+准备一张母版和一张可编辑区域蒙版。表格每行填一个人的姓名、原片路径和需要替换的文字。用外层脚本为每行准备姓名贴片和 JSON 清单，再逐行调用 `compose`。当前命令按单张海报执行，表格读取、姓名排字和批量循环由外层脚本完成。先用最长姓名和不同宽高比的照片试排，再跑整批。
+
+### 只有一张 PNG，能保住标题和人物原貌吗？
+
+可以用黑白蒙版锁定标题、标志或其他固定内容，用原片直接合成，再对需要保真的人脸区域设定 `photo_checks`。这项验收检查的是与指定原片在相同缩放和位置下的像素一致性。照片裁切、文字排版和扫码效果仍需看成品或实测。
 
 ## 五分钟跑一次示例
 
